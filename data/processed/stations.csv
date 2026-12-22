@@ -1,0 +1,129 @@
+station_id,name,lat,lon,open_from,open_until,routes,lines
+place-alfcl,Alewife,42.39583,-71.141287,2019-01-01,2027-12-17,Red,Red
+place-alsgr,Allston Street,42.348701,-71.137955,2019-01-01,2027-12-17,Green-B,Green
+place-amory,Amory Street,42.350992,-71.114748,2021-11-13,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-andrw,Andrew,42.330154,-71.057655,2019-01-01,2027-12-17,Red,Red
+place-aport,Airport,42.374262,-71.030395,2019-01-01,2027-12-17,Blue,Blue
+place-aqucl,Aquarium,42.359784,-71.051652,2019-01-01,2027-12-17,Blue,Blue
+place-armnl,Arlington,42.351902,-71.070893,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-asmnl,Ashmont,42.28452,-71.063777,2019-01-01,2027-12-17,Mattapan;Red,Red;Mattapan
+place-astao,Assembly,42.392811,-71.077257,2019-01-01,2027-12-17,Orange,Orange
+place-babck,Babcock Street,42.351616,-71.119924,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-balsq,Ball Square,42.399889,-71.111003,2022-08-23,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-bbsta,Back Bay,42.34735,-71.075727,2019-01-01,2027-12-17,Orange,Orange
+place-bckhl,Back of the Hill,42.330139,-71.111313,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-bcnfd,Beaconsfield,42.335765,-71.140455,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-bcnwa,Washington Square,42.339394,-71.13533,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-bland,Blandford Street,42.349293,-71.100258,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-bmmnl,Beachmont,42.3975423,-70.9923194,2019-01-01,2027-12-17,Blue,Blue
+place-bndhl,Brandon Hall,42.340013,-71.128701,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-bomnl,Bowdoin,42.361365,-71.062037,2019-01-01,2027-12-17,Blue,Blue
+place-boyls,Boylston,42.35302,-71.06459,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-brdwy,Broadway,42.342622,-71.056967,2019-01-01,2027-12-17,Red,Red
+place-brico,Packard's Corner,42.351967,-71.125031,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-brkhl,Brookline Hills,42.331316,-71.126683,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-brmnl,Brigham Circle,42.334229,-71.104609,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-brntn,Braintree,42.2078543,-71.0011385,2019-01-01,2027-12-17,Red,Red
+place-bucen,Boston University Central,42.350082,-71.106865,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-buest,Boston University East,42.349735,-71.103889,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-butlr,Butler,42.272429,-71.062519,2019-01-01,2027-12-17,Mattapan,Mattapan
+place-buwst,Boston University West,42.350941,-71.113876,2019-01-01,2021-12-03,Green-B,Green
+place-bvmnl,Brookline Village,42.332608,-71.116857,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-capst,Capen Street,42.267563,-71.087338,2019-01-01,2027-12-17,Mattapan,Mattapan
+place-ccmnl,Community College,42.373622,-71.069533,2019-01-01,2027-12-17,Orange,Orange
+place-cedgr,Cedar Grove,42.279629,-71.060394,2019-01-01,2027-12-17,Mattapan,Mattapan
+place-cenav,Central Avenue,42.270027,-71.073444,2019-01-01,2027-12-17,Mattapan,Mattapan
+place-chhil,Chestnut Hill,42.326753,-71.164699,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-chill,Chestnut Hill Avenue,42.338169,-71.15316,2019-01-01,2027-12-17,Green-B,Green
+place-chmnl,Charles/MGH,42.361166,-71.070628,2019-01-01,2027-12-17,Red,Red
+place-chncl,Chinatown,42.352547,-71.062752,2019-01-01,2027-12-17,Orange,Orange
+place-chswk,Chiswick Road,42.340805,-71.150711,2019-01-01,2027-12-17,Green-B,Green
+place-clmnl,Cleveland Circle,42.336142,-71.149326,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-cntsq,Central,42.365486,-71.103802,2019-01-01,2027-12-17,Red,Red
+place-coecl,Copley,42.349974,-71.077447,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-cool,Coolidge Corner,42.342116,-71.121263,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-davis,Davis,42.39674,-71.121815,2019-01-01,2027-12-17,Red,Red
+place-denrd,Dean Road,42.337656,-71.142156,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-dwnxg,Downtown Crossing,42.355518,-71.060225,2019-01-01,2027-12-17,Orange;Red,Red;Orange
+place-eliot,Eliot,42.319045,-71.216684,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-engav,Englewood Avenue,42.337104,-71.144852,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-esomr,East Somerville,42.379467,-71.086625,2022-08-23,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-fbkst,Fairbanks Street,42.339725,-71.131073,2019-01-01,2026-11-23,Green-B;Green-C;Green-D;Green-E,Green
+place-fenwd,Fenwood Road,42.333706,-71.105728,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-fenwy,Fenway,42.345403,-71.104213,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-fldcr,Fields Corner,42.300093,-71.061667,2019-01-01,2027-12-17,Red,Red
+place-forhl,Forest Hills,42.300713,-71.113943,2019-01-01,2027-12-17,Orange,Orange
+place-gilmn,Gilman Square,42.387928,-71.096766,2022-08-23,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-gover,Government Center,42.359705,-71.059215,2019-01-01,2027-12-17,Blue;Green-B;Green-C;Green-D;Green-E,Blue;Green
+place-grigg,Griggs Street,42.348545,-71.134949,2019-01-01,2027-12-17,Green-B,Green
+place-grnst,Green Street,42.310525,-71.107414,2019-01-01,2027-12-17,Orange,Orange
+place-haecl,Haymarket,42.363021,-71.05829,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E;Orange,Orange;Green
+place-harsq,Harvard,42.373362,-71.118956,2019-01-01,2027-12-17,Red,Red
+place-harvd,Harvard Avenue,42.350243,-71.131355,2019-01-01,2027-12-17,Green-B,Green
+place-hsmnl,Heath Street,42.328316,-71.110252,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-hwsst,Hawes Street,42.344906,-71.111145,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-hymnl,Hynes Convention Center,42.347888,-71.087903,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-jaksn,Jackson Square,42.323097,-71.099834,2019-01-01,2027-12-17,Orange,Orange
+place-jfk,JFK/UMass,42.320685,-71.052391,2019-01-01,2027-12-17,Red,Red
+place-kencl,Kenmore,42.348949,-71.095169,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-knncl,Kendall/MIT,42.3624908,-71.0861765,2019-01-01,2027-12-17,Red,Red
+place-kntst,Kent Street,42.344074,-71.114197,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-lake,Boston College,42.340081,-71.166769,2019-01-01,2027-12-17,Green-B,Green
+place-lech,Lechmere,42.371572,-71.076584,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-lngmd,Longwood Medical Area,42.33596,-71.100052,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-longw,Longwood,42.341702,-71.109956,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-masta,Massachusetts Avenue,42.341512,-71.083423,2019-01-01,2027-12-17,Orange,Orange
+place-matt,Mattapan,42.26762,-71.092486,2019-01-01,2027-12-17,Mattapan,Mattapan
+place-mdftf,Medford/Tufts,42.407975,-71.117044,2022-08-23,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-mfa,Museum of Fine Arts,42.337711,-71.095512,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-mgngl,Magoun Square,42.393682,-71.1063879,2022-08-23,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-miltt,Milton,42.270349,-71.067266,2019-01-01,2027-12-17,Mattapan,Mattapan
+place-mispk,Mission Park,42.333195,-71.109756,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-mlmnl,Malden Center,42.426632,-71.07411,2019-01-01,2027-12-17,Orange,Orange
+place-mvbcl,Maverick,42.3691186,-71.0395296,2019-01-01,2027-12-17,Blue,Blue
+place-newtn,Newton Highlands,42.322381,-71.205509,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-newto,Newton Centre,42.329443,-71.192414,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-north,North Station,42.365577,-71.06129,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E;Orange,Orange;Green
+place-nqncy,North Quincy,42.275275,-71.029583,2019-01-01,2027-12-17,Red,Red
+place-nuniv,Northeastern University,42.340401,-71.088806,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-ogmnl,Oak Grove,42.43668,-71.071097,2019-01-01,2027-12-17,Orange,Orange
+place-orhte,Orient Heights,42.386867,-71.004736,2019-01-01,2027-12-17,Blue,Blue
+place-pktrm,Park Street,42.3563946,-71.0624242,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E;Red,Red;Green
+place-plsgr,Pleasant Street,42.351521,-71.118889,2019-01-01,2021-04-16,Green-B,Green
+place-portr,Porter,42.3884,-71.119149,2019-01-01,2027-12-17,Red,Red
+place-prmnl,Prudential,42.34557,-71.081696,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-qamnl,Quincy Adams,42.233391,-71.007153,2019-01-01,2027-12-17,Red,Red
+place-qnctr,Quincy Center,42.251809,-71.005409,2019-01-01,2027-12-17,Red,Red
+place-rbmnl,Revere Beach,42.4078425,-70.9925332,2019-01-01,2027-12-17,Blue,Blue
+place-rcmnl,Roxbury Crossing,42.331397,-71.095451,2019-01-01,2027-12-17,Orange,Orange
+place-river,Riverside,42.337352,-71.252685,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-rsmnl,Reservoir,42.335088,-71.148758,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-rugg,Ruggles,42.336377,-71.088961,2019-01-01,2027-12-17,Orange,Orange
+place-rvrwy,Riverway,42.331684,-71.111931,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-sbmnl,Stony Brook,42.317062,-71.104248,2019-01-01,2027-12-17,Orange,Orange
+place-sdmnl,Suffolk Downs,42.3905007,-70.9971226,2019-01-01,2027-12-17,Blue,Blue
+place-shmnl,Savin Hill,42.31129,-71.053331,2019-01-01,2027-12-17,Red,Red
+place-smary,Saint Mary's Street,42.345974,-71.107353,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-smmnl,Shawmut,42.2931258,-71.065738,2019-01-01,2027-12-17,Red,Red
+place-sougr,South Street,42.3396,-71.157661,2019-01-01,2027-12-17,Green-B,Green
+place-spmnl,Science Park/West End,42.366664,-71.067666,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-sstat,South Station,42.352271,-71.055242,2019-01-01,2027-12-17,Red,Red
+place-state,State,42.358978,-71.057598,2019-01-01,2027-12-17,Blue;Orange,Orange;Blue
+place-sthld,Sutherland Road,42.341614,-71.146202,2019-01-01,2027-12-17,Green-B,Green
+place-stplb,Saint Paul Street,42.3512,-71.116104,2019-01-01,2021-12-03,Green-B,Green
+place-stpul,Saint Paul Street,42.343254,-71.116954,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-sull,Sullivan Square,42.383975,-71.076994,2019-01-01,2027-12-17,Orange,Orange
+place-sumav,Summit Avenue,42.34111,-71.12561,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-symcl,Symphony,42.342687,-71.085056,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-tapst,Tappan Street,42.338459,-71.138702,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-tumnl,Tufts Medical Center,42.349662,-71.063917,2019-01-01,2027-12-17,Orange,Orange
+place-unsqu,Union Square,42.377359,-71.094761,2022-03-17,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-valrd,Valley Road,42.268347,-71.081343,2019-01-01,2027-12-17,Mattapan,Mattapan
+place-waban,Waban,42.325845,-71.230609,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-wascm,Washington Street,42.343864,-71.142853,2019-01-01,2027-12-17,Green-B,Green
+place-welln,Wellington,42.40237,-71.077082,2019-01-01,2027-12-17,Orange,Orange
+place-wimnl,Wood Island,42.3796403,-71.0228654,2019-01-01,2027-12-17,Blue,Blue
+place-wlsta,Wollaston,42.2665139,-71.0203369,2019-01-01,2027-12-17,Red,Red
+place-wondl,Wonderland,42.41342,-70.991648,2019-01-01,2027-12-17,Blue,Blue
+place-woodl,Woodland,42.332902,-71.243362,2019-01-01,2027-12-17,Green-B;Green-C;Green-D;Green-E,Green
+place-wrnst,Warren Street,42.348343,-71.140457,2019-01-01,2027-12-17,Green-B,Green
