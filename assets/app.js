@@ -64,7 +64,7 @@
   const isOpen = (st, p) => { const [a, b] = periodRange(p); return st.open[0] <= b && st.open[1] >= a; };
   const val = (p, id, field) => { const r = M.counts[p][id]; return r ? r[F[field]] : 0; };
   const dayWord = (n) => (n === 1 ? "day" : "days");
-  const compactPeriods = Object.keys(M.periods).filter((p) => p !== "all");
+  const compactPeriods = Object.keys(M.periods).filter((p) => p !== "all" && p !== "tip");
 
   function rowsFor(p) {
     return M.stations
@@ -82,11 +82,15 @@
     sorted.forEach((r, i) => { if (r[key] !== prev) { rank = i + 1; prev = r[key]; } r.rank = rank; });
     return sorted;
   }
+  // Route badges in the MBTA style: a coloured pill with the line's initials.
+  const BADGE = { Red: "RL", Orange: "OL", Blue: "BL", Green: "GL", Mattapan: "M" };
   function lineDots(lines) {
-    const span = el("span", { class: "dots", "aria-hidden": "true" });
-    for (const l of lines) { const i = el("i"); i.style.background = M.lineColor[l]; span.appendChild(i); }
+    const span = el("span", { class: "badges", "aria-hidden": "true" });
+    for (const l of lines) { const b = el("b", { class: "badge" }, BADGE[l]); b.style.background = M.lineColor[l]; span.appendChild(b); }
     return span;
   }
+  // A station takes its line's colour; a transfer station takes the neutral ink.
+  const stationColor = (lines) => (lines.length === 1 ? M.lineColor[lines[0]] : css("--transfer"));
 
   // ------------------------------------------------------------------ tooltip (SVG charts)
   const tip = $("#tooltip");
@@ -108,9 +112,10 @@
   // ------------------------------------------------------------------ controls
   function initControls() {
     const sel = $("#period");
-    const order = ["last12", ...Object.keys(M.periods).filter((p) => /^\d{4}$/.test(p)).sort().reverse(), "all"];
+    const order = ["last12", ...Object.keys(M.periods).filter((p) => /^\d{4}$/.test(p)).sort().reverse(), "tip", "all"];
     for (const p of order) {
-      const text = p === "last12" ? "Last 12 months" : p === "all" ? "2020 to now" : p;
+      const text = p === "last12" ? "Last 12 months" : p === "all" ? "2020 to now"
+        : p === "tip" ? "TIP (Nov 2023 – Dec 2024)" : p;
       sel.appendChild(el("option", { value: p }, text));
     }
     sel.value = state.period;
@@ -214,7 +219,7 @@
     const order = { Green: 0, Mattapan: 1, Red: 2, Orange: 3, Blue: 4 };
     const shapes = M.shapes.slice().sort((a, b) => order[a.line] - order[b.line]);
     for (const s of shapes) {
-      L.polyline(s.coords, { pane: "lines", color: M.lineColor[s.line], weight: 3.5, opacity: 0.9,
+      L.polyline(s.coords, { pane: "lines", color: M.lineColor[s.line], weight: 4, opacity: 0.55,
         lineCap: "round", lineJoin: "round", interactive: false }).addTo(map);
     }
     circleLayer = L.layerGroup().addTo(map);
@@ -230,7 +235,7 @@
       renderMap(rowsFor(state.period)); renderMultiples(); renderCauses(); }, 150); });
   }
   function scaleMax(field, p) {
-    const ps = p === "all" ? ["all"] : compactPeriods;
+    const ps = p === "all" ? ["all"] : [...compactPeriods, "tip"];
     let mx = 1;
     for (const q of ps) for (const id in M.counts[q]) mx = Math.max(mx, M.counts[q][id][F[field]]);
     return mx;
@@ -260,7 +265,7 @@
       const v = x[f];
       const c = L.circleMarker([x.lat, x.lon], {
         pane: "stations", radius: radius(v, vmax),
-        fillColor: v > 0 ? accent : surface, fillOpacity: v > 0 ? 0.62 : 1,
+        fillColor: v > 0 ? stationColor(x.lines) : surface, fillOpacity: v > 0 ? 0.82 : 1,
         color: v > 0 ? surface : zero, weight: v > 0 ? 1.5 : 1.25, opacity: 1,
       });
       c.bindTooltip(() => stationTip(x), { className: "map-tip", direction: "top", offset: [0, -radius(v, vmax)] });
@@ -311,7 +316,7 @@
     for (const v of niceSteps(vmax)) {
       const rr = radius(v, vmax), d = el("div", { class: "legend-size" });
       const s = sv("svg", { width: 2 * rr + 4, height: 2 * rr + 4 });
-      s.appendChild(sv("circle", { cx: rr + 2, cy: rr + 2, r: rr, fill: accent, "fill-opacity": 0.62, stroke: surface, "stroke-width": 1.5 }));
+      s.appendChild(sv("circle", { cx: rr + 2, cy: rr + 2, r: rr, fill: zero, "fill-opacity": 0.9, stroke: surface, "stroke-width": 1.5 }));
       d.append(s, el("span", null, String(v)));
       row.appendChild(d);
     }
@@ -322,12 +327,12 @@
     row.appendChild(z);
     sizes.appendChild(row);
     const lines = el("div");
-    lines.appendChild(el("div", { class: "legend-title" }, "Lines"));
+    lines.appendChild(el("div", { class: "legend-title" }, "Circle color = line"));
     const ll = el("div", { class: "legend-lines" });
-    for (const l of ["Red", "Orange", "Blue", "Green"]) {
-      const s = el("span", { class: "legend-line" }); const i = el("i"); i.style.background = M.lineColor[l];
-      s.append(i, l === "Red" ? "Red & Mattapan" : l); ll.appendChild(s);
+    for (const l of ["Red", "Orange", "Blue", "Green", "Mattapan"]) {
+      const s = el("span", { class: "legend-line" }); s.append(lineDots([l]), LINE_NAME[l].replace(" Line", "")); ll.appendChild(s);
     }
+    const tr = el("span", { class: "legend-line" }); const ti = el("i", { class: "transfer-dot" }); tr.append(ti, "Transfer"); ll.appendChild(tr);
     lines.appendChild(ll);
     box.append(sizes, lines);
   }
@@ -357,7 +362,8 @@
         "aria-label": `${x.name}, rank ${x.rank}, ${x[f]} ${m.unit}` });
       if (x.id === state.station) b.classList.add("is-active");
       const n = el("span", { class: "n" }, x.name); n.appendChild(lineDots(x.lines));
-      const bar = el("span", { class: "bar" }); const fill = el("span"); fill.style.width = (100 * x[f] / mx).toFixed(1) + "%"; bar.appendChild(fill);
+      const bar = el("span", { class: "bar" }); const fill = el("span"); fill.style.width = (100 * x[f] / mx).toFixed(1) + "%";
+      fill.style.background = stationColor(x.lines); bar.appendChild(fill);
       b.append(el("span", { class: "r" }, String(x.rank)), n, el("span", { class: "v" }, String(x[f])), bar);
       b.addEventListener("click", () => selectStation(x.id, true));
       b.addEventListener("mouseenter", () => { const c = circles.get(x.id); if (c) c.marker.openTooltip(); });
@@ -431,7 +437,7 @@
       periods.forEach((p, i) => {
         const v = M.lineDays[p][l] ? M.lineDays[p][l][m.lineIdx] : 0;
         const x = xOf(i), hgt = (v / top) * ph, y = mt + ph - hgt;
-        const sel = state.period === p || state.period === "all";
+        const sel = state.period === p || state.period === "all" || (state.period === "tip" && (p === "2023" || p === "2024"));
         const r = Math.min(4, hgt / 2, bw / 2);
         const path = hgt > 0
           ? `M${x - bw / 2},${mt + ph}V${y + r}Q${x - bw / 2},${y} ${x - bw / 2 + r},${y}H${x + bw / 2 - r}Q${x + bw / 2},${y} ${x + bw / 2},${y + r}V${mt + ph}Z`
@@ -445,7 +451,7 @@
         const lab = p === "last12" ? "12 mo" : (i === 0 || (i === periods.length - 2 && roomForLast)) ? "’" + p.slice(2) : null;
         if (lab) s.appendChild(sv("text", { x: p === "last12" ? W - mr : x, y: H - 6,
           "text-anchor": p === "last12" ? "end" : "middle", class: "tick-label" }, lab));
-        if (sel && state.period !== "all") s.appendChild(sv("text", { class: "val", x, y: y - 4, "text-anchor": "middle" }, String(v)));
+        if (sel && state.period !== "all" && state.period !== "tip") s.appendChild(sv("text", { class: "val", x, y: y - 4, "text-anchor": "middle" }, String(v)));
         const show = (e) => { mark.classList.add("is-hover"); showTip(e, (t) => {
           t.appendChild(ttTitle(`${LINE_NAME[l]} · ${p === "last12" ? periodLabel(p) : p}`));
           t.appendChild(ttRow(String(v), `of ${fmt(periodDays(p))} days ${m.tip}`));
@@ -469,7 +475,7 @@
     const rowH = 30, ml = 132, mr = 44, W = Math.max(280, box.clientWidth), H = items.length * rowH + 6;
     const s = sv("svg", { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: "img",
       "aria-label": items.map((x) => `${x.label}: ${x.v}`).join(", ") });
-    const mx = items.length ? items[0].v : 1, pw = W - ml - mr, accent = css("--accent");
+    const mx = items.length ? items[0].v : 1, pw = W - ml - mr, accent = css("--ink-bar");
     s.appendChild(sv("line", { class: "base", x1: ml, x2: ml, y1: 0, y2: H }));
     items.forEach((x, i) => {
       const y = i * rowH + 6, w = Math.max(1, (x.v / mx) * pw), bh = 14, r = Math.min(4, w);

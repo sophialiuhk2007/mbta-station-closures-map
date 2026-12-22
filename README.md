@@ -1,8 +1,10 @@
 # Where the T stops running
 
 How often did each MBTA subway station have no normal train service? This project
-for the [Harvard Open Data Project](https://www.hodp.org/) answers that question
-from the MBTA's own archive of service alerts.
+for the Harvard Undergraduate Data Project (HODP) answers that question from the MBTA's
+own archive of service alerts. It updates the station map in the HODP article
+[Are MBTA Upgrades Actually Improving the T Experience?](https://www.hodp.org/project/mbta-upgrades/)
+(November 2025).
 
 **[Open the interactive map →](https://sophialiuhk2007.github.io/HODP/)**
 
@@ -25,6 +27,13 @@ Period: **December 1, 2025 to November 30, 2026** (the last 12 full months in th
 - **120 of 125 open stations** had at least one day with an unplanned failure.
 - Of the 134 unplanned alerts, 57 give "technical problem" as the cause and 54 give no cause.
 
+**During the MBTA Track Improvement Program (TIP), November 2023 to December 2024:**
+
+- All 125 open stations had at least one day with no normal service.
+- North Station and Park Street had the most such days, 125 each. Haymarket had 91 and JFK/UMass had 88.
+- Unplanned failures did not fall after TIP. At least one station had an unplanned failure on
+  107 days in 2023, 129 days in 2024 and 113 days in 2025.
+
 ![Days with an unplanned failure, by line: each full year from 2020 to 2025, and the last 12 months](docs/by-line.png)
 
 All of these numbers come from [`data/processed/findings.json`](data/processed/findings.json).
@@ -38,7 +47,8 @@ The script [`analysis/build_data.py`](analysis/build_data.py) writes that file.
 | [MBTA LAMP GTFS archive](https://performancedata.mbta.com/) (`stops.parquet`, 2019–2026) | Stop-to-station links, station names and locations, and station opening and closing dates |
 | [MBTA V3 API](https://www.mbta.com/developers/v3-api) (`/route_patterns`, `/alerts`) | Line shapes for the map, and the alerts that are still active |
 
-The map has full calendar years 2020 to 2025, the last 12 months, and "2020 to now".
+The map has full calendar years 2020 to 2025, the last 12 months, the TIP period
+(November 2023 to December 2024), and "2020 to now".
 The archive starts in September 2019, so 2019 is not a full year and is not shown.
 
 ## Method
@@ -82,7 +92,7 @@ assets/style.css           styles, with light and dark modes
 assets/data.js             data for the page, written by the script
 analysis/build_data.py     download, clean, count; writes every output below
 data/processed/            disruption_alerts.csv (one row per alert), stations.csv,
-                           station_counts.csv, line_days.csv, findings.json
+                           station_counts.csv, line_days.csv, monthly.csv, findings.json
 docs/                      screenshots for this README
 ```
 

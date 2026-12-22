@@ -9,7 +9,8 @@ Outputs (all regenerated on every run):
   data/processed/disruption_alerts.csv   one row per alert: the evidence behind every number
   data/processed/stations.csv            station names, coordinates and lines
   data/processed/station_counts.csv      days and alerts per station and period
-  data/processed/line_days.csv           days per line and period
+  data/processed/line_days.csv           days per line and period ("System" = any line)
+  data/processed/monthly.csv             system-wide days and alerts per month
   data/processed/findings.json           every number quoted in the README and on the site
   assets/data.js                         the same data, packaged for index.html
 
@@ -64,6 +65,8 @@ PERIOD_CAPS = {
     358421: ("2020-03-27", "text says 'until March 27'; periods ran to March 2021"),
     361024: ("2020-06-11", "text says 'from May 4 - June 11'; periods ran to April 2021"),
 }
+# MBTA Track Improvement Program: November 2023 to December 2024 (end exclusive).
+TIP_START, TIP_END = dt.date(2023, 11, 1), dt.date(2025, 1, 1)
 # The MBTA service day runs from 3 a.m. to 3 a.m.
 SERVICE_DAY_OFFSET = "3 hours"
 
@@ -271,6 +274,8 @@ def analysis_periods(last_update: dt.datetime) -> dict[str, tuple[dt.date, dt.da
     for y in range(FIRST_FULL_YEAR, end.year + 1):
         if dt.date(y + 1, 1, 1) <= end:
             periods[str(y)] = (dt.date(y, 1, 1), dt.date(y + 1, 1, 1))
+    # The MBTA Track Improvement Program (TIP), the window of the HODP article this map updates.
+    periods["tip"] = (TIP_START, TIP_END)
     periods["all"] = (dt.date(FIRST_FULL_YEAR, 1, 1), end)
     return periods
 
@@ -342,6 +347,9 @@ def build(refresh: bool) -> None:
         select distinct d.day, al.planned,
                case when s.route like 'Green-%' then 'Green' else s.route end as line
         from alert_station s join alert_days d using (id) join alerts al using (id)
+        union
+        select distinct d.day, al.planned, 'System' as line
+        from alert_station s join alert_days d using (id) join alerts al using (id)
     """)
     line_rows = []
     for key, (a, b) in periods.items():
@@ -355,6 +363,29 @@ def build(refresh: bool) -> None:
         q["period_days"] = (b - a).days
         line_rows.append(q)
     line_days = pd.concat(line_rows, ignore_index=True)
+
+    # ---------------------------------------------------------------- monthly, system-wide
+    monthly = con.execute("""
+        with m as (
+            select date_trunc('month', day) as month,
+                   count(distinct day) filter (where not planned) as unplanned_days,
+                   count(distinct day) filter (where planned) as planned_days,
+                   count(distinct day) as days
+            from line_day where line = 'System' group by 1
+        ), a as (
+            select date_trunc('month', event_start) as month,
+                   count(*) filter (where not planned) as unplanned_alerts,
+                   count(*) filter (where planned) as planned_alerts
+            from alerts group by 1
+        )
+        select strftime(mo.month, '%Y-%m') as month,
+               coalesce(m.unplanned_days, 0) as unplanned_days, coalesce(m.planned_days, 0) as planned_days,
+               coalesce(m.days, 0) as days,
+               coalesce(a.unplanned_alerts, 0) as unplanned_alerts, coalesce(a.planned_alerts, 0) as planned_alerts
+        from (select unnest(generate_series(?::timestamp, ?::timestamp, interval 1 month)) as month) mo
+        left join m on m.month = mo.month left join a on a.month = mo.month
+        order by 1
+    """, [dt.datetime(FIRST_FULL_YEAR, 1, 1), dt.datetime(periods["last12"][1].year, periods["last12"][1].month, 1) - dt.timedelta(days=1)]).df()
 
     # ---------------------------------------------------------------- findings
     def ranked(period: str, col: str, n: int = 10) -> list[dict]:
@@ -401,10 +432,17 @@ def build(refresh: bool) -> None:
             "stations_with_unplanned_disruption": int((c12.unplanned_days > 0).sum()),
             "median_unplanned_days_per_station": float(c12.unplanned_days.median()),
             "line_days": {ln: {k: int(ld12.loc[ln, k]) for k in ("days", "unplanned_days", "planned_days")}
-                          for ln in LINE_ORDER if ln in ld12.index},
+                          for ln in LINE_ORDER + ["System"] if ln in ld12.index},
             "top_unplanned_days": ranked("last12", "unplanned_days"),
             "top_planned_days": ranked("last12", "planned_days"),
             "top_days": ranked("last12", "days"),
+        },
+        "tip": {
+            "period": [str(TIP_START), str(TIP_END - dt.timedelta(days=1))],
+            "top_days": ranked("tip", "days"),
+            "top_unplanned_days": ranked("tip", "unplanned_days"),
+            "line_days": {r.line: {"unplanned_days": int(r.unplanned_days), "planned_days": int(r.planned_days), "days": int(r.days)}
+                          for r in line_days[line_days.period == "tip"].itertuples()},
         },
         "yearly_line_days": {
             k: {r.line: {"unplanned_days": int(r.unplanned_days), "planned_days": int(r.planned_days), "days": int(r.days)}
@@ -427,6 +465,7 @@ def build(refresh: bool) -> None:
     counts[["period", "station_id"] + fields].sort_values(["period", "station_id"]).to_csv(
         OUT / "station_counts.csv", index=False)
     line_days.sort_values(["period", "line"]).to_csv(OUT / "line_days.csv", index=False)
+    monthly.to_csv(OUT / "monthly.csv", index=False)
     (OUT / "findings.json").write_text(json.dumps(findings, indent=2, default=str) + "\n")
 
     station_index = {sid: i for i, sid in enumerate(st.station_id)}

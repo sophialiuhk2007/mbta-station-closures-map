@@ -3,7 +3,7 @@
     "alerts_url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
     "archive_first_alert": "2019-09-13 20:45:00",
     "archive_last_update": "2026-12-21 22:37:31",
-    "built": "2026-12-22T12:02:05"
+    "built": "2026-12-22T12:21:23"
   },
   "definition": {
     "effects": [
@@ -66,6 +66,10 @@
       "2025-01-01",
       "2025-12-31"
     ],
+    "tip": [
+      "2023-11-01",
+      "2024-12-31"
+    ],
     "all": [
       "2020-01-01",
       "2026-11-30"
@@ -118,6 +122,11 @@
         "days": 17,
         "unplanned_days": 13,
         "planned_days": 4
+      },
+      "System": {
+        "days": 289,
+        "unplanned_days": 96,
+        "planned_days": 256
       }
     },
     "top_unplanned_days": [
@@ -542,22 +551,302 @@
       }
     ]
   },
+  "tip": {
+    "period": [
+      "2023-11-01",
+      "2024-12-31"
+    ],
+    "top_days": [
+      {
+        "name": "North Station",
+        "lines": [
+          "Orange",
+          "Green"
+        ],
+        "rank": 1,
+        "days": 125,
+        "unplanned_days": 17,
+        "planned_days": 115,
+        "unplanned_alerts": 17,
+        "planned_alerts": 29
+      },
+      {
+        "name": "Park Street",
+        "lines": [
+          "Red",
+          "Green"
+        ],
+        "rank": 1,
+        "days": 125,
+        "unplanned_days": 20,
+        "planned_days": 114,
+        "unplanned_alerts": 19,
+        "planned_alerts": 27
+      },
+      {
+        "name": "Haymarket",
+        "lines": [
+          "Orange",
+          "Green"
+        ],
+        "rank": 3,
+        "days": 91,
+        "unplanned_days": 15,
+        "planned_days": 83,
+        "unplanned_alerts": 15,
+        "planned_alerts": 15
+      },
+      {
+        "name": "JFK/UMass",
+        "lines": [
+          "Red"
+        ],
+        "rank": 4,
+        "days": 88,
+        "unplanned_days": 16,
+        "planned_days": 77,
+        "unplanned_alerts": 18,
+        "planned_alerts": 20
+      },
+      {
+        "name": "Kenmore",
+        "lines": [
+          "Green"
+        ],
+        "rank": 5,
+        "days": 78,
+        "unplanned_days": 16,
+        "planned_days": 65,
+        "unplanned_alerts": 16,
+        "planned_alerts": 16
+      },
+      {
+        "name": "Downtown Crossing",
+        "lines": [
+          "Red",
+          "Orange"
+        ],
+        "rank": 6,
+        "days": 74,
+        "unplanned_days": 13,
+        "planned_days": 63,
+        "unplanned_alerts": 15,
+        "planned_alerts": 18
+      },
+      {
+        "name": "Babcock Street",
+        "lines": [
+          "Green"
+        ],
+        "rank": 7,
+        "days": 73,
+        "unplanned_days": 15,
+        "planned_days": 61,
+        "unplanned_alerts": 15,
+        "planned_alerts": 8
+      },
+      {
+        "name": "Government Center",
+        "lines": [
+          "Blue",
+          "Green"
+        ],
+        "rank": 8,
+        "days": 70,
+        "unplanned_days": 19,
+        "planned_days": 55,
+        "unplanned_alerts": 19,
+        "planned_alerts": 13
+      },
+      {
+        "name": "Union Square",
+        "lines": [
+          "Green"
+        ],
+        "rank": 9,
+        "days": 69,
+        "unplanned_days": 15,
+        "planned_days": 59,
+        "unplanned_alerts": 13,
+        "planned_alerts": 11
+      },
+      {
+        "name": "Lechmere",
+        "lines": [
+          "Green"
+        ],
+        "rank": 10,
+        "days": 68,
+        "unplanned_days": 14,
+        "planned_days": 59,
+        "unplanned_alerts": 12,
+        "planned_alerts": 12
+      }
+    ],
+    "top_unplanned_days": [
+      {
+        "name": "Back of the Hill",
+        "lines": [
+          "Green"
+        ],
+        "rank": 1,
+        "days": 66,
+        "unplanned_days": 35,
+        "planned_days": 33,
+        "unplanned_alerts": 38,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Fenwood Road",
+        "lines": [
+          "Green"
+        ],
+        "rank": 1,
+        "days": 66,
+        "unplanned_days": 35,
+        "planned_days": 33,
+        "unplanned_alerts": 38,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Mission Park",
+        "lines": [
+          "Green"
+        ],
+        "rank": 1,
+        "days": 66,
+        "unplanned_days": 35,
+        "planned_days": 33,
+        "unplanned_alerts": 38,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Riverway",
+        "lines": [
+          "Green"
+        ],
+        "rank": 1,
+        "days": 66,
+        "unplanned_days": 35,
+        "planned_days": 33,
+        "unplanned_alerts": 38,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Heath Street",
+        "lines": [
+          "Green"
+        ],
+        "rank": 5,
+        "days": 65,
+        "unplanned_days": 34,
+        "planned_days": 33,
+        "unplanned_alerts": 36,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Brigham Circle",
+        "lines": [
+          "Green"
+        ],
+        "rank": 6,
+        "days": 64,
+        "unplanned_days": 33,
+        "planned_days": 33,
+        "unplanned_alerts": 35,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Ashmont",
+        "lines": [
+          "Red",
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 63,
+        "unplanned_days": 22,
+        "planned_days": 43,
+        "unplanned_alerts": 23,
+        "planned_alerts": 16
+      },
+      {
+        "name": "Park Street",
+        "lines": [
+          "Red",
+          "Green"
+        ],
+        "rank": 8,
+        "days": 125,
+        "unplanned_days": 20,
+        "planned_days": 114,
+        "unplanned_alerts": 19,
+        "planned_alerts": 27
+      },
+      {
+        "name": "Government Center",
+        "lines": [
+          "Blue",
+          "Green"
+        ],
+        "rank": 9,
+        "days": 70,
+        "unplanned_days": 19,
+        "planned_days": 55,
+        "unplanned_alerts": 19,
+        "planned_alerts": 13
+      },
+      {
+        "name": "Orient Heights",
+        "lines": [
+          "Blue"
+        ],
+        "rank": 10,
+        "days": 34,
+        "unplanned_days": 18,
+        "planned_days": 17,
+        "unplanned_alerts": 21,
+        "planned_alerts": 4
+      }
+    ],
+    "line_days": {
+      "Red": {
+        "unplanned_days": 32,
+        "planned_days": 123,
+        "days": 145
+      },
+      "Mattapan": {
+        "unplanned_days": 15,
+        "planned_days": 23,
+        "days": 36
+      },
+      "System": {
+        "unplanned_days": 142,
+        "planned_days": 297,
+        "days": 337
+      },
+      "Green": {
+        "unplanned_days": 83,
+        "planned_days": 108,
+        "days": 170
+      },
+      "Blue": {
+        "unplanned_days": 20,
+        "planned_days": 17,
+        "days": 35
+      },
+      "Orange": {
+        "unplanned_days": 17,
+        "planned_days": 99,
+        "days": 110
+      }
+    }
+  },
   "yearly_line_days": {
     "2020": {
-      "Orange": {
-        "unplanned_days": 13,
-        "planned_days": 20,
-        "days": 32
-      },
       "Mattapan": {
         "unplanned_days": 11,
         "planned_days": 4,
         "days": 15
-      },
-      "Blue": {
-        "unplanned_days": 11,
-        "planned_days": 33,
-        "days": 43
       },
       "Red": {
         "unplanned_days": 21,
@@ -568,9 +857,44 @@
         "unplanned_days": 68,
         "planned_days": 275,
         "days": 288
+      },
+      "Blue": {
+        "unplanned_days": 11,
+        "planned_days": 33,
+        "days": 43
+      },
+      "Orange": {
+        "unplanned_days": 13,
+        "planned_days": 20,
+        "days": 32
+      },
+      "System": {
+        "unplanned_days": 101,
+        "planned_days": 295,
+        "days": 308
       }
     },
     "2021": {
+      "Mattapan": {
+        "unplanned_days": 6,
+        "planned_days": 6,
+        "days": 12
+      },
+      "System": {
+        "unplanned_days": 94,
+        "planned_days": 301,
+        "days": 318
+      },
+      "Blue": {
+        "unplanned_days": 10,
+        "planned_days": 0,
+        "days": 10
+      },
+      "Green": {
+        "unplanned_days": 53,
+        "planned_days": 290,
+        "days": 304
+      },
       "Red": {
         "unplanned_days": 20,
         "planned_days": 27,
@@ -580,28 +904,18 @@
         "unplanned_days": 13,
         "planned_days": 41,
         "days": 51
-      },
-      "Blue": {
-        "unplanned_days": 10,
-        "planned_days": 0,
-        "days": 10
-      },
-      "Mattapan": {
-        "unplanned_days": 6,
-        "planned_days": 6,
-        "days": 12
-      },
-      "Green": {
-        "unplanned_days": 53,
-        "planned_days": 290,
-        "days": 304
       }
     },
     "2022": {
-      "Green": {
-        "unplanned_days": 69,
-        "planned_days": 116,
-        "days": 163
+      "Red": {
+        "unplanned_days": 14,
+        "planned_days": 53,
+        "days": 66
+      },
+      "Orange": {
+        "unplanned_days": 30,
+        "planned_days": 48,
+        "days": 76
       },
       "Mattapan": {
         "unplanned_days": 10,
@@ -613,42 +927,47 @@
         "planned_days": 46,
         "days": 54
       },
-      "Red": {
-        "unplanned_days": 14,
-        "planned_days": 53,
-        "days": 66
+      "System": {
+        "unplanned_days": 105,
+        "planned_days": 203,
+        "days": 248
       },
-      "Orange": {
-        "unplanned_days": 30,
-        "planned_days": 48,
-        "days": 76
+      "Green": {
+        "unplanned_days": 69,
+        "planned_days": 116,
+        "days": 163
       }
     },
     "2023": {
-      "Mattapan": {
-        "unplanned_days": 8,
-        "planned_days": 22,
-        "days": 30
+      "Red": {
+        "unplanned_days": 32,
+        "planned_days": 126,
+        "days": 151
+      },
+      "Orange": {
+        "unplanned_days": 7,
+        "planned_days": 104,
+        "days": 109
       },
       "Green": {
         "unplanned_days": 66,
         "planned_days": 119,
         "days": 160
       },
-      "Red": {
-        "unplanned_days": 32,
-        "planned_days": 126,
-        "days": 151
+      "Mattapan": {
+        "unplanned_days": 8,
+        "planned_days": 22,
+        "days": 30
+      },
+      "System": {
+        "unplanned_days": 107,
+        "planned_days": 235,
+        "days": 271
       },
       "Blue": {
         "unplanned_days": 10,
         "planned_days": 11,
         "days": 20
-      },
-      "Orange": {
-        "unplanned_days": 7,
-        "planned_days": 104,
-        "days": 109
       }
     },
     "2024": {
@@ -662,11 +981,6 @@
         "planned_days": 116,
         "days": 136
       },
-      "Green": {
-        "unplanned_days": 74,
-        "planned_days": 83,
-        "days": 140
-      },
       "Blue": {
         "unplanned_days": 19,
         "planned_days": 17,
@@ -676,6 +990,16 @@
         "unplanned_days": 15,
         "planned_days": 72,
         "days": 83
+      },
+      "Green": {
+        "unplanned_days": 74,
+        "planned_days": 83,
+        "days": 140
+      },
+      "System": {
+        "unplanned_days": 129,
+        "planned_days": 260,
+        "days": 296
       }
     },
     "2025": {
@@ -684,25 +1008,30 @@
         "planned_days": 15,
         "days": 26
       },
+      "System": {
+        "unplanned_days": 113,
+        "planned_days": 190,
+        "days": 240
+      },
+      "Orange": {
+        "unplanned_days": 15,
+        "planned_days": 68,
+        "days": 78
+      },
       "Blue": {
         "unplanned_days": 14,
         "planned_days": 39,
         "days": 49
-      },
-      "Green": {
-        "unplanned_days": 65,
-        "planned_days": 61,
-        "days": 113
       },
       "Red": {
         "unplanned_days": 15,
         "planned_days": 47,
         "days": 59
       },
-      "Orange": {
-        "unplanned_days": 15,
-        "planned_days": 68,
-        "days": 78
+      "Green": {
+        "unplanned_days": 65,
+        "planned_days": 61,
+        "days": 113
       }
     }
   }
