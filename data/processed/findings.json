@@ -1,0 +1,709 @@
+{
+  "source": {
+    "alerts_url": "https://performancedata.mbta.com/lamp/tableau/alerts/LAMP_RT_ALERTS.parquet",
+    "archive_first_alert": "2019-09-13 20:45:00",
+    "archive_last_update": "2026-12-21 22:37:31",
+    "built": "2026-12-22T12:02:05"
+  },
+  "definition": {
+    "effects": [
+      "SHUTTLE",
+      "SUSPENSION",
+      "STATION_CLOSURE"
+    ],
+    "routes": [
+      "Red",
+      "Mattapan",
+      "Orange",
+      "Blue",
+      "Green-B",
+      "Green-C",
+      "Green-D",
+      "Green-E"
+    ],
+    "planned": "announced before it took effect (lifecycle UPCOMING), or cause MAINTENANCE/CONSTRUCTION, or first active period began more than a day before the alert was created",
+    "service_day": "3 a.m. to 3 a.m. Eastern; a station counts a day if any disruption alert naming it was active that day",
+    "excluded_alerts": {
+      "449622": "Summer 2022 timetable change (lower frequency on Red, Orange and Blue), tagged SUSPENSION but no station lost service"
+    },
+    "period_caps": {
+      "358421": {
+        "cap": "2020-03-27",
+        "reason": "text says 'until March 27'; periods ran to March 2021"
+      },
+      "361024": {
+        "cap": "2020-06-11",
+        "reason": "text says 'from May 4 - June 11'; periods ran to April 2021"
+      }
+    }
+  },
+  "periods": {
+    "last12": [
+      "2025-12-01",
+      "2026-11-30"
+    ],
+    "2020": [
+      "2020-01-01",
+      "2020-12-31"
+    ],
+    "2021": [
+      "2021-01-01",
+      "2021-12-31"
+    ],
+    "2022": [
+      "2022-01-01",
+      "2022-12-31"
+    ],
+    "2023": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "2024": [
+      "2024-01-01",
+      "2024-12-31"
+    ],
+    "2025": [
+      "2025-01-01",
+      "2025-12-31"
+    ],
+    "all": [
+      "2020-01-01",
+      "2026-11-30"
+    ]
+  },
+  "last12": {
+    "period_days": 365,
+    "alerts": 186,
+    "unplanned_alerts": 134,
+    "planned_alerts": 52,
+    "alerts_by_effect": {
+      "SHUTTLE": 123,
+      "SUSPENSION": 36,
+      "STATION_CLOSURE": 27
+    },
+    "unplanned_alerts_by_cause": {
+      "TECHNICAL_PROBLEM": 57,
+      "UNKNOWN_CAUSE": 54,
+      "MEDICAL_EMERGENCY": 10,
+      "POLICE_ACTIVITY": 5,
+      "ACCIDENT": 5,
+      "WEATHER": 3
+    },
+    "stations_open": 125,
+    "stations_with_any_disruption": 125,
+    "stations_with_unplanned_disruption": 120,
+    "median_unplanned_days_per_station": 7.0,
+    "line_days": {
+      "Red": {
+        "days": 47,
+        "unplanned_days": 18,
+        "planned_days": 29
+      },
+      "Orange": {
+        "days": 39,
+        "unplanned_days": 9,
+        "planned_days": 31
+      },
+      "Blue": {
+        "days": 32,
+        "unplanned_days": 29,
+        "planned_days": 4
+      },
+      "Green": {
+        "days": 254,
+        "unplanned_days": 49,
+        "planned_days": 234
+      },
+      "Mattapan": {
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4
+      }
+    },
+    "top_unplanned_days": [
+      {
+        "name": "Orient Heights",
+        "lines": [
+          "Blue"
+        ],
+        "rank": 1,
+        "days": 25,
+        "unplanned_days": 24,
+        "planned_days": 2,
+        "unplanned_alerts": 24,
+        "planned_alerts": 1
+      },
+      {
+        "name": "Suffolk Downs",
+        "lines": [
+          "Blue"
+        ],
+        "rank": 1,
+        "days": 24,
+        "unplanned_days": 24,
+        "planned_days": 0,
+        "unplanned_alerts": 23,
+        "planned_alerts": 0
+      },
+      {
+        "name": "Revere Beach",
+        "lines": [
+          "Blue"
+        ],
+        "rank": 3,
+        "days": 23,
+        "unplanned_days": 23,
+        "planned_days": 0,
+        "unplanned_alerts": 22,
+        "planned_alerts": 0
+      },
+      {
+        "name": "Wonderland",
+        "lines": [
+          "Blue"
+        ],
+        "rank": 3,
+        "days": 23,
+        "unplanned_days": 23,
+        "planned_days": 0,
+        "unplanned_alerts": 22,
+        "planned_alerts": 0
+      },
+      {
+        "name": "Beachmont",
+        "lines": [
+          "Blue"
+        ],
+        "rank": 5,
+        "days": 21,
+        "unplanned_days": 21,
+        "planned_days": 0,
+        "unplanned_alerts": 20,
+        "planned_alerts": 0
+      },
+      {
+        "name": "Ashmont",
+        "lines": [
+          "Red",
+          "Mattapan"
+        ],
+        "rank": 6,
+        "days": 32,
+        "unplanned_days": 16,
+        "planned_days": 17,
+        "unplanned_alerts": 17,
+        "planned_alerts": 7
+      },
+      {
+        "name": "Butler",
+        "lines": [
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4,
+        "unplanned_alerts": 13,
+        "planned_alerts": 2
+      },
+      {
+        "name": "Capen Street",
+        "lines": [
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4,
+        "unplanned_alerts": 13,
+        "planned_alerts": 2
+      },
+      {
+        "name": "Cedar Grove",
+        "lines": [
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4,
+        "unplanned_alerts": 13,
+        "planned_alerts": 2
+      },
+      {
+        "name": "Central Avenue",
+        "lines": [
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4,
+        "unplanned_alerts": 13,
+        "planned_alerts": 2
+      },
+      {
+        "name": "Coolidge Corner",
+        "lines": [
+          "Green"
+        ],
+        "rank": 7,
+        "days": 44,
+        "unplanned_days": 13,
+        "planned_days": 31,
+        "unplanned_alerts": 16,
+        "planned_alerts": 4
+      },
+      {
+        "name": "Mattapan",
+        "lines": [
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4,
+        "unplanned_alerts": 13,
+        "planned_alerts": 2
+      },
+      {
+        "name": "Milton",
+        "lines": [
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4,
+        "unplanned_alerts": 13,
+        "planned_alerts": 2
+      },
+      {
+        "name": "Valley Road",
+        "lines": [
+          "Mattapan"
+        ],
+        "rank": 7,
+        "days": 17,
+        "unplanned_days": 13,
+        "planned_days": 4,
+        "unplanned_alerts": 13,
+        "planned_alerts": 2
+      }
+    ],
+    "top_planned_days": [
+      {
+        "name": "Symphony",
+        "lines": [
+          "Green"
+        ],
+        "rank": 1,
+        "days": 202,
+        "unplanned_days": 2,
+        "planned_days": 200,
+        "unplanned_alerts": 2,
+        "planned_alerts": 9
+      },
+      {
+        "name": "Brandon Hall",
+        "lines": [
+          "Green"
+        ],
+        "rank": 2,
+        "days": 115,
+        "unplanned_days": 12,
+        "planned_days": 105,
+        "unplanned_alerts": 15,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Englewood Avenue",
+        "lines": [
+          "Green"
+        ],
+        "rank": 3,
+        "days": 101,
+        "unplanned_days": 12,
+        "planned_days": 92,
+        "unplanned_alerts": 15,
+        "planned_alerts": 6
+      },
+      {
+        "name": "Tappan Street",
+        "lines": [
+          "Green"
+        ],
+        "rank": 3,
+        "days": 101,
+        "unplanned_days": 12,
+        "planned_days": 92,
+        "unplanned_alerts": 15,
+        "planned_alerts": 8
+      },
+      {
+        "name": "Kenmore",
+        "lines": [
+          "Green"
+        ],
+        "rank": 5,
+        "days": 76,
+        "unplanned_days": 9,
+        "planned_days": 70,
+        "unplanned_alerts": 9,
+        "planned_alerts": 14
+      },
+      {
+        "name": "Park Street",
+        "lines": [
+          "Red",
+          "Green"
+        ],
+        "rank": 6,
+        "days": 77,
+        "unplanned_days": 12,
+        "planned_days": 66,
+        "unplanned_alerts": 12,
+        "planned_alerts": 10
+      },
+      {
+        "name": "Hawes Street",
+        "lines": [
+          "Green"
+        ],
+        "rank": 7,
+        "days": 71,
+        "unplanned_days": 6,
+        "planned_days": 65,
+        "unplanned_alerts": 6,
+        "planned_alerts": 6
+      },
+      {
+        "name": "Summit Avenue",
+        "lines": [
+          "Green"
+        ],
+        "rank": 7,
+        "days": 76,
+        "unplanned_days": 12,
+        "planned_days": 65,
+        "unplanned_alerts": 15,
+        "planned_alerts": 6
+      },
+      {
+        "name": "Haymarket",
+        "lines": [
+          "Orange",
+          "Green"
+        ],
+        "rank": 9,
+        "days": 70,
+        "unplanned_days": 9,
+        "planned_days": 62,
+        "unplanned_alerts": 9,
+        "planned_alerts": 10
+      },
+      {
+        "name": "North Station",
+        "lines": [
+          "Orange",
+          "Green"
+        ],
+        "rank": 9,
+        "days": 68,
+        "unplanned_days": 7,
+        "planned_days": 62,
+        "unplanned_alerts": 7,
+        "planned_alerts": 10
+      }
+    ],
+    "top_days": [
+      {
+        "name": "Symphony",
+        "lines": [
+          "Green"
+        ],
+        "rank": 1,
+        "days": 202,
+        "unplanned_days": 2,
+        "planned_days": 200,
+        "unplanned_alerts": 2,
+        "planned_alerts": 9
+      },
+      {
+        "name": "Brandon Hall",
+        "lines": [
+          "Green"
+        ],
+        "rank": 2,
+        "days": 115,
+        "unplanned_days": 12,
+        "planned_days": 105,
+        "unplanned_alerts": 15,
+        "planned_alerts": 5
+      },
+      {
+        "name": "Englewood Avenue",
+        "lines": [
+          "Green"
+        ],
+        "rank": 3,
+        "days": 101,
+        "unplanned_days": 12,
+        "planned_days": 92,
+        "unplanned_alerts": 15,
+        "planned_alerts": 6
+      },
+      {
+        "name": "Tappan Street",
+        "lines": [
+          "Green"
+        ],
+        "rank": 3,
+        "days": 101,
+        "unplanned_days": 12,
+        "planned_days": 92,
+        "unplanned_alerts": 15,
+        "planned_alerts": 8
+      },
+      {
+        "name": "Park Street",
+        "lines": [
+          "Red",
+          "Green"
+        ],
+        "rank": 5,
+        "days": 77,
+        "unplanned_days": 12,
+        "planned_days": 66,
+        "unplanned_alerts": 12,
+        "planned_alerts": 10
+      },
+      {
+        "name": "Kenmore",
+        "lines": [
+          "Green"
+        ],
+        "rank": 6,
+        "days": 76,
+        "unplanned_days": 9,
+        "planned_days": 70,
+        "unplanned_alerts": 9,
+        "planned_alerts": 14
+      },
+      {
+        "name": "Summit Avenue",
+        "lines": [
+          "Green"
+        ],
+        "rank": 6,
+        "days": 76,
+        "unplanned_days": 12,
+        "planned_days": 65,
+        "unplanned_alerts": 15,
+        "planned_alerts": 6
+      },
+      {
+        "name": "Hawes Street",
+        "lines": [
+          "Green"
+        ],
+        "rank": 8,
+        "days": 71,
+        "unplanned_days": 6,
+        "planned_days": 65,
+        "unplanned_alerts": 6,
+        "planned_alerts": 6
+      },
+      {
+        "name": "Haymarket",
+        "lines": [
+          "Orange",
+          "Green"
+        ],
+        "rank": 9,
+        "days": 70,
+        "unplanned_days": 9,
+        "planned_days": 62,
+        "unplanned_alerts": 9,
+        "planned_alerts": 10
+      },
+      {
+        "name": "Government Center",
+        "lines": [
+          "Blue",
+          "Green"
+        ],
+        "rank": 10,
+        "days": 69,
+        "unplanned_days": 11,
+        "planned_days": 60,
+        "unplanned_alerts": 10,
+        "planned_alerts": 11
+      }
+    ]
+  },
+  "yearly_line_days": {
+    "2020": {
+      "Orange": {
+        "unplanned_days": 13,
+        "planned_days": 20,
+        "days": 32
+      },
+      "Mattapan": {
+        "unplanned_days": 11,
+        "planned_days": 4,
+        "days": 15
+      },
+      "Blue": {
+        "unplanned_days": 11,
+        "planned_days": 33,
+        "days": 43
+      },
+      "Red": {
+        "unplanned_days": 21,
+        "planned_days": 133,
+        "days": 144
+      },
+      "Green": {
+        "unplanned_days": 68,
+        "planned_days": 275,
+        "days": 288
+      }
+    },
+    "2021": {
+      "Red": {
+        "unplanned_days": 20,
+        "planned_days": 27,
+        "days": 46
+      },
+      "Orange": {
+        "unplanned_days": 13,
+        "planned_days": 41,
+        "days": 51
+      },
+      "Blue": {
+        "unplanned_days": 10,
+        "planned_days": 0,
+        "days": 10
+      },
+      "Mattapan": {
+        "unplanned_days": 6,
+        "planned_days": 6,
+        "days": 12
+      },
+      "Green": {
+        "unplanned_days": 53,
+        "planned_days": 290,
+        "days": 304
+      }
+    },
+    "2022": {
+      "Green": {
+        "unplanned_days": 69,
+        "planned_days": 116,
+        "days": 163
+      },
+      "Mattapan": {
+        "unplanned_days": 10,
+        "planned_days": 8,
+        "days": 18
+      },
+      "Blue": {
+        "unplanned_days": 10,
+        "planned_days": 46,
+        "days": 54
+      },
+      "Red": {
+        "unplanned_days": 14,
+        "planned_days": 53,
+        "days": 66
+      },
+      "Orange": {
+        "unplanned_days": 30,
+        "planned_days": 48,
+        "days": 76
+      }
+    },
+    "2023": {
+      "Mattapan": {
+        "unplanned_days": 8,
+        "planned_days": 22,
+        "days": 30
+      },
+      "Green": {
+        "unplanned_days": 66,
+        "planned_days": 119,
+        "days": 160
+      },
+      "Red": {
+        "unplanned_days": 32,
+        "planned_days": 126,
+        "days": 151
+      },
+      "Blue": {
+        "unplanned_days": 10,
+        "planned_days": 11,
+        "days": 20
+      },
+      "Orange": {
+        "unplanned_days": 7,
+        "planned_days": 104,
+        "days": 109
+      }
+    },
+    "2024": {
+      "Mattapan": {
+        "unplanned_days": 14,
+        "planned_days": 23,
+        "days": 35
+      },
+      "Red": {
+        "unplanned_days": 30,
+        "planned_days": 116,
+        "days": 136
+      },
+      "Green": {
+        "unplanned_days": 74,
+        "planned_days": 83,
+        "days": 140
+      },
+      "Blue": {
+        "unplanned_days": 19,
+        "planned_days": 17,
+        "days": 34
+      },
+      "Orange": {
+        "unplanned_days": 15,
+        "planned_days": 72,
+        "days": 83
+      }
+    },
+    "2025": {
+      "Mattapan": {
+        "unplanned_days": 11,
+        "planned_days": 15,
+        "days": 26
+      },
+      "Blue": {
+        "unplanned_days": 14,
+        "planned_days": 39,
+        "days": 49
+      },
+      "Green": {
+        "unplanned_days": 65,
+        "planned_days": 61,
+        "days": 113
+      },
+      "Red": {
+        "unplanned_days": 15,
+        "planned_days": 47,
+        "days": 59
+      },
+      "Orange": {
+        "unplanned_days": 15,
+        "planned_days": 68,
+        "days": 78
+      }
+    }
+  }
+}
