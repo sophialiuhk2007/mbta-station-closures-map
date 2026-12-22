@@ -6,9 +6,9 @@ own archive of service alerts. It updates the station map in the HODP article
 [Are MBTA Upgrades Actually Improving the T Experience?](https://www.hodp.org/project/mbta-upgrades/)
 (November 2025).
 
-**[Open the interactive map →](https://sophialiuhk2007.github.io/HODP/)**
+**[Open the interactive map →](https://sophialiuhk2007.github.io/mbta-station-closures-map/)**
 
-[![The map: days with an unplanned failure at each subway station, December 2025 to November 2026](docs/map.png)](https://sophialiuhk2007.github.io/HODP/)
+[![The map: days with an unplanned failure at each subway station, December 2025 to November 2026](docs/map.png)](https://sophialiuhk2007.github.io/mbta-station-closures-map/)
 
 ## Findings
 
@@ -96,7 +96,7 @@ data/processed/            disruption_alerts.csv (one row per alert), stations.c
 docs/                      screenshots for this README
 ```
 
-See also: [hodp-grade-cap-enrollment](https://github.com/sophialiuhk2007/hodp-grade-cap-enrollment),
+See also: [harvard-a-grade-cap-enrollment](https://github.com/sophialiuhk2007/harvard-a-grade-cap-enrollment),
 an HODP analysis of Harvard course enrollment.
 
 Data: MBTA, under the [MBTA developer terms](https://www.mbta.com/developers).
